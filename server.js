@@ -7,8 +7,6 @@ const crypto = require('crypto');
 
 const ROOT = __dirname;
 const PUB = path.join(ROOT, 'public');
-const UPLOADS = path.join(PUB, 'uploads');
-const DATA = path.join(ROOT, 'data.json');
 
 // Load .env (KEY=value lines) without a dependency.
 const envFile = path.join(ROOT, '.env');
@@ -20,6 +18,14 @@ if (fs.existsSync(envFile)) {
 }
 const { ADMIN_USER = 'admin', ADMIN_PASS, PORT = 3000 } = process.env;
 if (!ADMIN_PASS) { console.error('ADMIN_PASS is missing. Set it in the .env file.'); process.exit(1); }
+
+// DATA_DIR (optional) keeps content and uploaded photos outside the code folder,
+// so redeploying the code never overwrites what the admin panel saved.
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : ROOT;
+const DATA = path.join(DATA_DIR, 'data.json');
+const UPLOADS = process.env.DATA_DIR ? path.join(DATA_DIR, 'uploads') : path.join(PUB, 'uploads');
+fs.mkdirSync(UPLOADS, { recursive: true });
+if (!fs.existsSync(DATA)) fs.copyFileSync(path.join(ROOT, 'data.json'), DATA); // first run: start from the sample content
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const sessions = new Map(); // token -> expiry time. ponytail: in memory, so a server restart logs admins out.
@@ -112,7 +118,6 @@ async function api(req, res, url) {
     const ext = m[1] === 'jpeg' ? 'jpg' : m[1];
     const base = path.parse(name).name.replace(/[^a-z0-9-]+/gi, '-').slice(0, 40) || 'photo';
     const file = `${Date.now()}-${base}.${ext}`;
-    fs.mkdirSync(UPLOADS, { recursive: true });
     fs.writeFileSync(path.join(UPLOADS, file), Buffer.from(m[2], 'base64'));
     return send(res, 200, { src: `uploads/${file}` });
   }
@@ -122,15 +127,22 @@ async function api(req, res, url) {
 
 function serveStatic(req, res, url) {
   let rel = decodeURIComponent(url.pathname);
-  if (rel === '/' ) rel = '/index.html';
+  if (rel === '/') rel = '/index.html';
   if (rel === '/admin') rel = '/admin.html';
-  const file = path.normalize(path.join(PUB, rel));
-  if (!file.startsWith(PUB + path.sep)) { res.writeHead(403); return res.end(); }
-  fs.stat(file, (err, st) => {
-    if (err || !st.isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream' });
-    fs.createReadStream(file).pipe(res);
-  });
+  // Uploaded photos live in UPLOADS; the sample pictures shipped with the code stay in public/uploads.
+  const tries = rel.startsWith('/uploads/') ? [[UPLOADS, rel.slice('/uploads'.length)], [PUB, rel]] : [[PUB, rel]];
+  const next = () => {
+    const [base, p] = tries.shift() || [];
+    if (!base) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }
+    const file = path.normalize(path.join(base, p));
+    if (!file.startsWith(base + path.sep)) { res.writeHead(403); return res.end(); }
+    fs.stat(file, (err, st) => {
+      if (err || !st.isFile()) return next();
+      res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+      fs.createReadStream(file).pipe(res);
+    });
+  };
+  next();
 }
 
 http.createServer(async (req, res) => {
