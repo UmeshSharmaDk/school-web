@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="topbar">
+  <a href="#home" class="brand"><span class="logo" id="logo" role="button" tabindex="0" title="Click me!">S</span><span id="brandName">School</span></a>
+  <button class="menu-btn" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <nav id="nav">
+    <a href="#home" style="--c:var(--tomato)">Home</a>
+    <a href="#about" style="--c:var(--sun)">About Us</a>
+    <a href="#gallery" style="--c:var(--grass)">Gallery</a>
+    <a href="#staff" style="--c:var(--sky)">Staff</a>
+    <a href="#enrollments" style="--c:var(--grape)">Enrollments</a>
+  </nav>
+</header>
+<div class="ticker" id="ticker" hidden><div class="ticker-track" id="tickerTrack"></div></div>
+
+<main id="page" aria-live="polite"><p class="loading">Sharpening pencils…</p></main>
+
+<footer class="footer" id="footer"></footer>
+
+<dialog id="lightbox">
+  <button class="lb-btn lb-close" aria-label="Close" onclick="lightbox.close()">✕</button>
+  <button class="lb-btn lb-prev" aria-label="Previous photo" onclick="stepPhoto(-1)">‹</button>
+  <figure><img id="lightboxImg" alt=""><figcaption id="lightboxCap"></figcaption></figure>
+  <button class="lb-btn lb-next" aria-label="Next photo" onclick="stepPhoto(1)">›</button>
+</dialog>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>

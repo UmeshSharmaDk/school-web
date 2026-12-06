@@ -1,0 +1,442 @@
+{
+  "school": {
+    "name": "Sunrise Public School",
+    "tagline": "Learning today, leading tomorrow",
+    "heroText": "A caring, modern school from Nursery to Class 10, where every child is known, encouraged and challenged to do their best.",
+    "heroImage": "uploads/hero.svg",
+    "founded": "1998",
+    "affiliation": "Affiliated to CBSE",
+    "address": "12 School Road, Your City, State - 000000",
+    "phone": "+91 98765 43210",
+    "email": "info@sunriseschool.edu.in",
+    "admissionNote": "Admissions for the new session are open. Visit the school office between 9 AM and 1 PM.",
+    "about": "Sunrise Public School was founded in 1998 with a simple goal: give every child in our town a school that combines strong academics with good values. Today we serve over 900 students with experienced teachers, smart classrooms, science and computer labs, a library and a large playground.\n\nWe believe children learn best when they feel safe, are curious and are given room to try. Our teachers keep class sizes small so that each student gets attention.",
+    "mission": "To provide quality, affordable education that builds knowledge, character and confidence in every child.",
+    "vision": "To be the school families trust most, producing responsible citizens and lifelong learners.",
+    "principalName": "Mrs. Anita Sharma",
+    "principalMessage": "Welcome to Sunrise Public School. Our doors and our hearts are always open to parents. Together, let us help our children grow into kind, capable and confident young people.",
+    "principalPhoto": ""
+  },
+  "highlights": [
+    {
+      "title": "Smart Classrooms",
+      "text": "Every classroom has a digital board and audio-visual teaching aids."
+    },
+    {
+      "title": "Science & Computer Labs",
+      "text": "Hands-on practicals from the early classes, with modern equipment."
+    },
+    {
+      "title": "Sports & Activities",
+      "text": "Cricket, football, yoga, music, dance and art for all students."
+    },
+    {
+      "title": "Safe Transport",
+      "text": "GPS-tracked school buses covering all major areas of the city."
+    }
+  ],
+  "notices": [
+    {
+      "date": "2026-12-15",
+      "text": "Annual Sports Day — all parents are invited."
+    },
+    {
+      "date": "2026-12-24",
+      "text": "Winter vacation begins. School reopens on 2 January."
+    },
+    {
+      "date": "2027-01-10",
+      "text": "Admission forms for the 2027-28 session available at the office."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "uploads/gallery-1.svg",
+      "caption": "Annual Day celebration"
+    },
+    {
+      "src": "uploads/gallery-2.svg",
+      "caption": "Science exhibition"
+    },
+    {
+      "src": "uploads/gallery-3.svg",
+      "caption": "Sports Day"
+    },
+    {
+      "src": "uploads/gallery-4.svg",
+      "caption": "Independence Day"
+    }
+  ],
+  "staff": [
+    {
+      "name": "Mrs. Anita Sharma",
+      "designation": "Principal",
+      "subject": "Administration",
+      "qualification": "M.A., M.Ed.",
+      "photo": ""
+    },
+    {
+      "name": "Mr. Rajesh Kumar",
+      "designation": "Vice Principal",
+      "subject": "Mathematics",
+      "qualification": "M.Sc., B.Ed.",
+      "photo": ""
+    },
+    {
+      "name": "Ms. Priya Verma",
+      "designation": "PGT",
+      "subject": "Science",
+      "qualification": "M.Sc., B.Ed.",
+      "photo": ""
+    },
+    {
+      "name": "Mr. Suresh Patel",
+      "designation": "TGT",
+      "subject": "English",
+      "qualification": "M.A., B.Ed.",
+      "photo": ""
+    },
+    {
+      "name": "Mrs. Kavita Singh",
+      "designation": "TGT",
+      "subject": "Hindi",
+      "qualification": "M.A., B.Ed.",
+      "photo": ""
+    },
+    {
+      "name": "Mr. Arjun Nair",
+      "designation": "Teacher",
+      "subject": "Computer Science",
+      "qualification": "MCA",
+      "photo": ""
+    },
+    {
+      "name": "Ms. Neha Gupta",
+      "designation": "PRT",
+      "subject": "Primary Classes",
+      "qualification": "B.A., D.El.Ed.",
+      "photo": ""
+    },
+    {
+      "name": "Mr. Vikram Yadav",
+      "designation": "Sports Teacher",
+      "subject": "Physical Education",
+      "qualification": "B.P.Ed.",
+      "photo": ""
+    }
+  ],
+  "enrollments": [
+    {
+      "class": "Nursery",
+      "category": "General",
+      "boys": 13,
+      "girls": 9
+    },
+    {
+      "class": "Nursery",
+      "category": "OBC",
+      "boys": 12,
+      "girls": 6
+    },
+    {
+      "class": "Nursery",
+      "category": "SC",
+      "boys": 4,
+      "girls": 6
+    },
+    {
+      "class": "Nursery",
+      "category": "ST",
+      "boys": 2,
+      "girls": 3
+    },
+    {
+      "class": "LKG",
+      "category": "General",
+      "boys": 8,
+      "girls": 15
+    },
+    {
+      "class": "LKG",
+      "category": "OBC",
+      "boys": 9,
+      "girls": 6
+    },
+    {
+      "class": "LKG",
+      "category": "SC",
+      "boys": 4,
+      "girls": 5
+    },
+    {
+      "class": "LKG",
+      "category": "ST",
+      "boys": 3,
+      "girls": 2
+    },
+    {
+      "class": "UKG",
+      "category": "General",
+      "boys": 11,
+      "girls": 8
+    },
+    {
+      "class": "UKG",
+      "category": "OBC",
+      "boys": 14,
+      "girls": 11
+    },
+    {
+      "class": "UKG",
+      "category": "SC",
+      "boys": 3,
+      "girls": 3
+    },
+    {
+      "class": "UKG",
+      "category": "ST",
+      "boys": 2,
+      "girls": 1
+    },
+    {
+      "class": "Class 1",
+      "category": "General",
+      "boys": 14,
+      "girls": 7
+    },
+    {
+      "class": "Class 1",
+      "category": "OBC",
+      "boys": 9,
+      "girls": 6
+    },
+    {
+      "class": "Class 1",
+      "category": "SC",
+      "boys": 7,
+      "girls": 4
+    },
+    {
+      "class": "Class 1",
+      "category": "ST",
+      "boys": 3,
+      "girls": 3
+    },
+    {
+      "class": "Class 2",
+      "category": "General",
+      "boys": 10,
+      "girls": 15
+    },
+    {
+      "class": "Class 2",
+      "category": "OBC",
+      "boys": 8,
+      "girls": 9
+    },
+    {
+      "class": "Class 2",
+      "category": "SC",
+      "boys": 7,
+      "girls": 4
+    },
+    {
+      "class": "Class 2",
+      "category": "ST",
+      "boys": 2,
+      "girls": 2
+    },
+    {
+      "class": "Class 3",
+      "category": "General",
+      "boys": 13,
+      "girls": 8
+    },
+    {
+      "class": "Class 3",
+      "category": "OBC",
+      "boys": 14,
+      "girls": 7
+    },
+    {
+      "class": "Class 3",
+      "category": "SC",
+      "boys": 3,
+      "girls": 4
+    },
+    {
+      "class": "Class 3",
+      "category": "ST",
+      "boys": 3,
+      "girls": 3
+    },
+    {
+      "class": "Class 4",
+      "category": "General",
+      "boys": 14,
+      "girls": 12
+    },
+    {
+      "class": "Class 4",
+      "category": "OBC",
+      "boys": 13,
+      "girls": 12
+    },
+    {
+      "class": "Class 4",
+      "category": "SC",
+      "boys": 5,
+      "girls": 4
+    },
+    {
+      "class": "Class 4",
+      "category": "ST",
+      "boys": 2,
+      "girls": 2
+    },
+    {
+      "class": "Class 5",
+      "category": "General",
+      "boys": 11,
+      "girls": 8
+    },
+    {
+      "class": "Class 5",
+      "category": "OBC",
+      "boys": 10,
+      "girls": 13
+    },
+    {
+      "class": "Class 5",
+      "category": "SC",
+      "boys": 6,
+      "girls": 5
+    },
+    {
+      "class": "Class 5",
+      "category": "ST",
+      "boys": 3,
+      "girls": 2
+    },
+    {
+      "class": "Class 6",
+      "category": "General",
+      "boys": 9,
+      "girls": 8
+    },
+    {
+      "class": "Class 6",
+      "category": "OBC",
+      "boys": 14,
+      "girls": 11
+    },
+    {
+      "class": "Class 6",
+      "category": "SC",
+      "boys": 4,
+      "girls": 5
+    },
+    {
+      "class": "Class 6",
+      "category": "ST",
+      "boys": 2,
+      "girls": 3
+    },
+    {
+      "class": "Class 7",
+      "category": "General",
+      "boys": 14,
+      "girls": 7
+    },
+    {
+      "class": "Class 7",
+      "category": "OBC",
+      "boys": 8,
+      "girls": 13
+    },
+    {
+      "class": "Class 7",
+      "category": "SC",
+      "boys": 5,
+      "girls": 5
+    },
+    {
+      "class": "Class 7",
+      "category": "ST",
+      "boys": 3,
+      "girls": 3
+    },
+    {
+      "class": "Class 8",
+      "category": "General",
+      "boys": 15,
+      "girls": 8
+    },
+    {
+      "class": "Class 8",
+      "category": "OBC",
+      "boys": 8,
+      "girls": 9
+    },
+    {
+      "class": "Class 8",
+      "category": "SC",
+      "boys": 6,
+      "girls": 3
+    },
+    {
+      "class": "Class 8",
+      "category": "ST",
+      "boys": 2,
+      "girls": 2
+    },
+    {
+      "class": "Class 9",
+      "category": "General",
+      "boys": 15,
+      "girls": 11
+    },
+    {
+      "class": "Class 9",
+      "category": "OBC",
+      "boys": 12,
+      "girls": 10
+    },
+    {
+      "class": "Class 9",
+      "category": "SC",
+      "boys": 3,
+      "girls": 6
+    },
+    {
+      "class": "Class 9",
+      "category": "ST",
+      "boys": 3,
+      "girls": 2
+    },
+    {
+      "class": "Class 10",
+      "category": "General",
+      "boys": 9,
+      "girls": 14
+    },
+    {
+      "class": "Class 10",
+      "category": "OBC",
+      "boys": 7,
+      "girls": 9
+    },
+    {
+      "class": "Class 10",
+      "category": "SC",
+      "boys": 5,
+      "girls": 4
+    },
+    {
+      "class": "Class 10",
+      "category": "ST",
+      "boys": 2,
+      "girls": 3
+    }
+  ]
+}

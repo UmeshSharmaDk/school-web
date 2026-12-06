@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · School</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+  .login { max-width: 380px; margin: 10vh auto; }
+  .login form { display: grid; gap: .8rem; }
+  .login input { width: 100%; }
+  .error { color: #b91c1c; min-height: 1.2em; margin: 0; }
+  .admin { display: none; }
+  .logged-in .admin { display: block; }
+  .logged-in .login { display: none; }
+  .tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  .tabs button { border: 1px solid var(--line); background: #fff; padding: .5rem .9rem; border-radius: 999px; cursor: pointer; font: inherit; }
+  .tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .savebar { position: sticky; top: 64px; z-index: 5; display: flex; gap: .6rem; align-items: center; justify-content: flex-end; padding: .6rem 0; background: var(--bg); }
+  .savebar .status { margin-right: auto; color: var(--muted); }
+  .savebar .status.dirty { color: #b45309; font-weight: 600; }
+  .field { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .field input, .field textarea { width: 100%; min-width: 0; font-weight: 400; }
+  .field textarea { min-height: 90px; resize: vertical; }
+  .form { display: grid; gap: .9rem; }
+  .item { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); align-items: start; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; margin-bottom: .7rem; }
+  .item .actions { display: flex; gap: .3rem; align-self: end; justify-content: flex-end; }
+  .icon { border: 1px solid var(--line); background: #fff; border-radius: 8px; width: 36px; height: 36px; cursor: pointer; font-size: 1rem; }
+  .icon.del { color: #b91c1c; }
+  .thumb { width: 100%; max-width: 220px; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; background: #e5e7eb; }
+  .thumb[src=""] { display: none; }
+  .list-head { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1rem; }
+  .list-head h2 { margin: 0 auto 0 0; color: var(--primary); }
+  .btn.ghost { background: #fff; border: 1px solid var(--line); }
+  .hint { color: var(--muted); font-size: .9rem; margin-top: -.5rem; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="brand" target="_blank"><span class="logo">A</span><span>Admin Panel</span></a>
+  <button class="btn secondary admin" id="logoutBtn">Log out</button>
+</header>
+
+<main>
+  <div class="card login">
+    <h2>Admin login</h2>
+    <form id="loginForm">
+      <label class="field">Username <input name="user" autocomplete="username" required></label>
+      <label class="field">Password <input name="pass" type="password" autocomplete="current-password" required></label>
+      <p class="error" id="loginError"></p>
+      <button class="btn">Log in</button>
+    </form>
+  </div>
+
+  <div class="admin">
+    <div class="tabs" id="tabs"></div>
+    <div class="savebar">
+      <span class="status" id="status">All changes saved</span>
+      <a class="btn ghost" href="/" target="_blank">View site</a>
+      <button class="btn" id="saveBtn">Save changes</button>
+    </div>
+    <div id="editor"></div>
+  </div>
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>
