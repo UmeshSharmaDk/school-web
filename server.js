@@ -41,6 +41,7 @@ if (DATA_DIR !== ROOT) {
     console.log('Loaded school content from data.json');
   }
 }
+try { console.log(`Content: ${JSON.parse(fs.readFileSync(DATA, 'utf8')).school.name} (data folder: ${DATA_DIR})`); } catch { console.log(`Content could not be read from ${DATA}`); }
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const sessions = new Map(); // token -> expiry time. ponytail: in memory, so a server restart logs admins out.
