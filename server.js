@@ -33,8 +33,7 @@ if (DATA_DIR !== ROOT) {
   const bundled = fs.readFileSync(path.join(ROOT, 'data.json'), 'utf8');
   const marker = path.join(DATA_DIR, '.seed');
   const live = fs.existsSync(DATA) ? sha(fs.readFileSync(DATA, 'utf8')) : null;
-  // ponytail: one-off for the copy made before .seed existed (the original sample); drop once deployed.
-  const seeded = fs.existsSync(marker) ? fs.readFileSync(marker, 'utf8').trim() : '07af06fb0ad87099ff1d9dd4ba5561e501ab1064a63f8a6d91ab82961a156d4b';
+  const seeded = fs.existsSync(marker) ? fs.readFileSync(marker, 'utf8').trim() : null;
   if (live === null || (live === seeded && live !== sha(bundled))) {
     fs.writeFileSync(DATA, bundled);
     fs.writeFileSync(marker, sha(bundled));
