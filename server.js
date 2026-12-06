@@ -25,7 +25,22 @@ const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : ROO
 const DATA = path.join(DATA_DIR, 'data.json');
 const UPLOADS = process.env.DATA_DIR ? path.join(DATA_DIR, 'uploads') : path.join(PUB, 'uploads');
 fs.mkdirSync(UPLOADS, { recursive: true });
-if (!fs.existsSync(DATA)) fs.copyFileSync(path.join(ROOT, 'data.json'), DATA); // first run: start from the sample content
+// Content nobody has saved through the admin panel yet follows the data.json in the code, so a
+// redeploy can update it. Once the admin panel saves, the live copy is never overwritten again.
+// .seed remembers the hash of the copy taken from the code; an admin save changes the live hash.
+if (DATA_DIR !== ROOT) {
+  const sha = text => crypto.createHash('sha256').update(text).digest('hex');
+  const bundled = fs.readFileSync(path.join(ROOT, 'data.json'), 'utf8');
+  const marker = path.join(DATA_DIR, '.seed');
+  const live = fs.existsSync(DATA) ? sha(fs.readFileSync(DATA, 'utf8')) : null;
+  // ponytail: one-off for the copy made before .seed existed (the original sample); drop once deployed.
+  const seeded = fs.existsSync(marker) ? fs.readFileSync(marker, 'utf8').trim() : '07af06fb0ad87099ff1d9dd4ba5561e501ab1064a63f8a6d91ab82961a156d4b';
+  if (live === null || (live === seeded && live !== sha(bundled))) {
+    fs.writeFileSync(DATA, bundled);
+    fs.writeFileSync(marker, sha(bundled));
+    console.log('Loaded school content from data.json');
+  }
+}
 
 const SESSION_MS = 8 * 60 * 60 * 1000;
 const sessions = new Map(); // token -> expiry time. ponytail: in memory, so a server restart logs admins out.
