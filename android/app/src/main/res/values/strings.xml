@@ -2,5 +2,5 @@
     <string name="app_name">Sunrise Public School</string>
     <!-- Default address of the school server (server.js). It can also be changed inside the app:
          Admin (lock icon) > Server. For testing on the same Wi-Fi: http://YOUR-PC-IP:3000/ -->
-    <string name="site_url">https://your-school-domain.com/</string>
+    <string name="site_url">https://school.myindiatrips.com/</string>
 </resources>
