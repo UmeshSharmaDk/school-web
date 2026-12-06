@@ -345,11 +345,12 @@ private fun Bar(g: Group, max: Int) {
     Row(Modifier.padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(g.name, Modifier.width(84.dp), fontWeight = FontWeight.Bold, color = Ink, maxLines = 1, fontSize = 14.sp)
         BoxWithConstraints(Modifier.weight(1f).height(24.dp).clip(RoundedCornerShape(50)).background(Paper).border(2.dp, Ink, RoundedCornerShape(50))) {
+            val w = maxWidth
             Row {
-                Box(Modifier.width(maxWidth * fb).fillMaxHeight().background(Sky), contentAlignment = Alignment.Center) {
+                Box(Modifier.width(w * fb).fillMaxHeight().background(Sky), contentAlignment = Alignment.Center) {
                     if (fb > .06f) Text("${g.boys}", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
-                Box(Modifier.width(maxWidth * fg).fillMaxHeight().background(Tomato), contentAlignment = Alignment.Center) {
+                Box(Modifier.width(w * fg).fillMaxHeight().background(Tomato), contentAlignment = Alignment.Center) {
                     if (fg > .06f) Text("${g.girls}", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
             }
